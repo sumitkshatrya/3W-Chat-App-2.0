@@ -1,6 +1,7 @@
 import { useRef, useState } from "react"
 import { useChatStore } from "../store/useChatStore";
 import { Image, Send, X } from "lucide-react";
+import toast from "react-hot-toast";
 
 
 const MessageInput = () => {
@@ -11,7 +12,8 @@ const MessageInput = () => {
 
   const handleImageChange = (e) =>{
     const file = e.target.files[0];
-    if(!file.type.startsWith("image/")) {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
       toast.error("Please select an image file");
       return;
     }
